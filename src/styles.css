@@ -1,0 +1,337 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(59, 130, 246, 0.14), transparent 40%), #f8fafc;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 32px;
+  background: linear-gradient(180deg, var(--bg) 0%, #ffffff 100%);
+  color: var(--text);
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #475569;
+  font-size: 0.75rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: #475569;
+}
+
+.controls button {
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+  color: var(--text);
+}
+
+.controls button.active,
+.controls button:hover {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr;
+  gap: 24px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.calendar-panel,
+.sidebar {
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  padding: 24px;
+}
+
+.calendar-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.calendar-filters button {
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: white;
+  padding: 10px 14px;
+  color: #475569;
+}
+
+.calendar-filters button.filter-active {
+  background: rgba(59, 130, 246, 0.14);
+  color: #0f172a;
+}
+
+.calendar {
+  display: grid;
+  gap: 10px;
+}
+
+.calendar.month {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar.week {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar.day {
+  grid-template-columns: 1fr;
+}
+
+.calendar-cell {
+  min-height: 120px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.calendar-cell:hover {
+  transform: translateY(-1px);
+}
+
+.calendar-cell.selected {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: var(--accent);
+}
+
+.calendar-cell.drag-over {
+  border-color: #2563eb;
+  background: rgba(96, 165, 250, 0.12);
+}
+
+.cell-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--accent);
+  background: rgba(59, 130, 246, 0.08);
+  border-radius: 14px;
+}
+
+.event-chip strong {
+  min-width: 56px;
+}
+
+.reminder-pill {
+  margin-left: auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  font-size: 0.75rem;
+}
+
+.sidebar .form-group {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sidebar label {
+  font-weight: 600;
+  color: #394358;
+}
+
+.sidebar input,
+.sidebar select {
+  width: 100%;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: white;
+}
+
+.primary-button,
+.secondary-button {
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 14px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: white;
+}
+
+.secondary-button {
+  margin-top: 8px;
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-1px);
+}
+
+.reminder-group {
+  display: grid;
+  gap: 8px;
+}
+
+.theme-panel {
+  margin-top: 24px;
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.theme-options button {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 12px;
+  background: white;
+}
+
+.theme-selected {
+  border-color: var(--accent);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.notice-panel {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 20px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.notice-panel p,
+.notice-panel .note {
+  margin: 0;
+  color: #475569;
+}
+
+.event-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.event-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.event-list p {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 0.94rem;
+}
+
+.delete-button {
+  border: none;
+  background: transparent;
+  font-size: 1.3rem;
+  color: #9ca3af;
+}
+
+.empty-state {
+  color: #475569;
+  padding: 14px 0 0;
+}
+
+@media (max-width: 960px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 20px;
+  }
+
+  .calendar-cell {
+    min-height: 100px;
+  }
+}
